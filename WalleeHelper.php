@@ -31,6 +31,7 @@ class WalleeHelper extends Helper
     const PREVENT_FROM_DUPLICATED_ORDERS = 'jtl_wallee_prevent_from_duplicated_orders';
     const INTEGRATION_TYPE = 'jtl_wallee_integration_type';
     const INTEGRATION_TYPE_PAYMENT_PAGE = 'payment_page';
+    const GDPR_MODE = 'jtl_wallee_gdpr_mode';
 
 
     const PAYMENT_METHOD_CONFIGURATION = 'PaymentMethodConfiguration';
@@ -285,6 +286,18 @@ class WalleeHelper extends Helper
     {
         $config = self::getConfigByID($pluginId);
         return $config[self::INTEGRATION_TYPE] ?? 'payment_page';
+    }
+
+    /**
+     * Whether GDPR mode is enabled (off by default, or when setting does not exist).
+     *
+     * @param int $pluginId
+     * @return bool
+     */
+    public static function isGdprModeEnabled(int $pluginId): bool
+    {
+        $config = self::getConfigByID($pluginId);
+        return \strtolower((string)($config[self::GDPR_MODE] ?? 'no')) === 'yes';
     }
 
     /**

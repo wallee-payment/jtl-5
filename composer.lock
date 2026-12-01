@@ -4,20 +4,20 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d1e306d4bedcf5cd2655493762d77911",
+    "content-hash": "1c5bcb734f105483d0654f8a28b3f14a",
     "packages": [
         {
             "name": "wallee/sdk",
-            "version": "4.9.2",
+            "version": "4.9.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/wallee-payment/php-sdk.git",
-                "reference": "e9b11805eec77ae1b7fffb44fd142a50ca3a70c7"
+                "reference": "3847c516f6b21cdd395d6ab877028fc3912addd8"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/wallee-payment/php-sdk/zipball/e9b11805eec77ae1b7fffb44fd142a50ca3a70c7",
-                "reference": "e9b11805eec77ae1b7fffb44fd142a50ca3a70c7",
+                "url": "https://api.github.com/repos/wallee-payment/php-sdk/zipball/3847c516f6b21cdd395d6ab877028fc3912addd8",
+                "reference": "3847c516f6b21cdd395d6ab877028fc3912addd8",
                 "shasum": ""
             },
             "require": {
@@ -59,10 +59,10 @@
                 "wallee"
             ],
             "support": {
-                "source": "https://github.com/wallee-payment/php-sdk/tree/4.9.2",
+                "source": "https://github.com/wallee-payment/php-sdk/tree/4.9.3",
                 "issues": "https://github.com/wallee-payment/php-sdk/issues"
             },
-            "time": "2026-09-16T12:03:18+00:00"
+            "time": "2026-11-02T12:34:30+00:00"
         }
     ],
     "packages-dev": [],
