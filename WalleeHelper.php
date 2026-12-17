@@ -3,6 +3,7 @@
 namespace Plugin\jtl_wallee;
 
 use JTL\Checkout\Nummern;
+use JTL\Link\LinkInterface;
 use JTL\Plugin\Data\Localization;
 use JTL\Plugin\Helper;
 use JTL\Plugin\Helper as PluginHelper;
@@ -19,6 +20,11 @@ class WalleeHelper extends Helper
     const DE_ISO3 = 'ger';
     const IT_ISO3 = 'ita';
     const FR_ISO3 = 'fre';
+
+    // The shop renders session alerts at the top of the content area, which on a long
+    // page (the start page above all) sits below the fold. A redirect that carries a
+    // message appends this so the browser scrolls to it.
+    const ALERT_ANCHOR = '#alert-list';
 
     const PAYMENT_METHOD_PREFIX = 'wallee_payment';
     const USER_ID = 'jtl_wallee_user_id';
@@ -165,6 +171,60 @@ class WalleeHelper extends Helper
             ?? reset($slugs);
 
         return Shop::getURL() . '/' . $slug;
+    }
+
+    /**
+     * Renders the plugin's payment status page in place of a redirect. The shop
+     * assigns cPluginTemplate from the link before it includes the page's PHP file,
+     * so a page may pick its own template - which is the only way to put a message
+     * where the customer cannot miss it: a session alert ends up at the top of the
+     * content area, which on a long page is below the fold.
+     *
+     * @param \JTL\Smarty\JTLSmarty $smarty
+     * @param \JTL\Plugin\PluginInterface $plugin
+     * @param string $message
+     * @return void
+     */
+    public static function assignPaymentStatusPage($smarty, $plugin, string $message): void
+    {
+        // The page keeps the link's heading, and that heading says "payment failed" -
+        // the name of the route, not of what happened. Replacing it for this request
+        // also fixes the breadcrumb, which is rendered from the same object.
+        $title = self::getTranslations(
+            $plugin->getLocalization(),
+            ['jtl_wallee_payment_status_title'],
+            false
+        )['jtl_wallee_payment_status_title'] ?? '';
+        $link = $smarty->getTemplateVars('Link');
+        if ($title !== '' && $link instanceof LinkInterface) {
+            $link->setTitle($title);
+        }
+
+        $smarty->assign('walleePaymentStatusMessage', $message)
+            ->assign('walleePaymentStatusUrl', Shop::getURL())
+            ->assign(
+                'cPluginTemplate',
+                $plugin->getPaths()->getFrontendPath() . \PFAD_PLUGIN_TEMPLATE
+                . 'wallee_payment_status.tpl'
+            )
+            ->assign('nFullscreenTemplate', 0);
+    }
+
+    /**
+     * Where to send a customer whose order is there but whose order confirmation id
+     * is not: their own order list when they are logged in, the start page for a
+     * guest. The shop deletes the confirmation id as soon as the confirmation page
+     * has been shown once, so it is gone on every later visit.
+     *
+     * @return string
+     */
+    public static function getCustomerOrdersUrl(): string
+    {
+        if ((int)($_SESSION['Kunde']->kKunde ?? 0) <= 0) {
+            return Shop::getURL();
+        }
+
+        return Shop::Container()->getLinkService()->getStaticRoute('jtl.php') . '?bestellungen=1';
     }
 
     /**
